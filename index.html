@@ -1,0 +1,3324 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مُنظِّم التعبئة والإنتاج | إدارة المنتجات والألوان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #f6f8fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f0f3f6;
+      --bg-elevated: #ffffff;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #4f46e5;
+      --accent-primary-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --finance: #0284c7;
+      --finance-soft: #f0f9ff;
+      --finance-border: #bae6fd;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.07), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --nav-height: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b0f19;
+      --bg-surface: #131a29;
+      --bg-subtle: #1b2436;
+      --bg-elevated: #182133;
+      --border-light: #232f46;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --accent-border: rgba(99, 102, 241, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.3);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(245, 158, 11, 0.3);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.3);
+      --finance: #38bdf8;
+      --finance-soft: rgba(56, 189, 248, 0.14);
+      --finance-border: rgba(56, 189, 248, 0.3);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: calc(var(--nav-height) + 28px);
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    /* Top App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-xs {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+
+    /* Product Switcher Filter Strip */
+    .product-filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .product-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      font-family: inherit;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    .filter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .item-card {
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .item-card-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+    }
+
+    .item-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Sub-types (Colors & Shapes) Strip inside Product Card */
+    .variants-bar-wrap {
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .variants-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .variants-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .variants-scroll {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .variants-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .variant-chip {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .variant-chip.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .variant-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .variant-chip.active .variant-chip-dot {
+      background: #a7f3d0;
+    }
+
+    .variant-add-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px dashed var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    /* Product Total Overview Bar (When multiple variants exist) */
+    .product-grand-strip {
+      padding: 8px 16px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .grand-stats-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grand-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 11.5px;
+    }
+
+    /* Per-Variant / Product Live KPI Strip */
+    .item-live-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .live-metric-cell {
+      padding: 10px 12px;
+      border-left: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .live-metric-cell:last-child {
+      border-left: none;
+    }
+
+    .live-metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .live-metric-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .live-metric-val.is-success {
+      color: var(--success);
+    }
+
+    .live-metric-val.is-warning {
+      color: var(--warning);
+    }
+
+    .live-metric-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Counter Rows */
+    .counters-body {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .active-variant-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      gap: 10px;
+    }
+
+    .counter-row.is-damaged {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+    }
+
+    .counter-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .counter-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .counter-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.1s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.92);
+    }
+
+    .step-btn.plus {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .step-btn.plus-damaged {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+    }
+
+    .step-btn.quick-add {
+      width: auto;
+      padding: 0 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .count-display {
+      min-width: 50px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .count-display:hover {
+      border-color: var(--accent-primary);
+    }
+
+    /* Item Footer & Actions */
+    .item-card-footer {
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-input-inline {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .note-input-inline:focus {
+      border-color: var(--accent-primary);
+      background: var(--bg-surface);
+    }
+
+    .item-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Statement / Voucher Preview Box */
+    .voucher-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .voucher-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .voucher-brand {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 2px;
+    }
+
+    .voucher-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .voucher-meta {
+      text-align: left;
+      font-size: 11.5px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .voucher-rule-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .voucher-variant-block {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .voucher-variant-head {
+      background: #f1f5f9;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .voucher-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .voucher-variant-block .voucher-table {
+      margin-bottom: 0;
+    }
+
+    .voucher-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      text-align: right;
+      padding: 7px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .voucher-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .voucher-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .voucher-table td:last-child,
+    .voucher-table th:last-child {
+      text-align: left;
+    }
+
+    .voucher-totals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .voucher-total-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .voucher-total-box.good {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .voucher-total-box.bad {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .voucher-total-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .voucher-total-num {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .voucher-note {
+      background: #f8fafc;
+      border-right: 3px solid #4f46e5;
+      padding: 7px 11px;
+      font-size: 12px;
+      color: #334155;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    /* Delivery Manifest */
+    .manifest-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .manifest-header {
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manifest-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .manifest-item:last-child {
+      border-bottom: none;
+    }
+
+    .manifest-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .manifest-item-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .manifest-sub-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .manifest-sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .manifest-sub-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .manifest-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .chip.good {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .chip.bad {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .manifest-item-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Sub-tabs in History & Finance */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Finance Banner */
+    .finance-hero {
+      background: var(--finance-soft);
+      border: 1px solid var(--finance-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .finance-hero-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--finance);
+    }
+
+    .finance-hero-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    /* Forms & Modals */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .live-metric-val {
+        font-size: 15px;
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    /* Variant tags in Item Modal */
+    .variants-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .variant-tag-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .variant-tag-remove {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text-primary);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 6px 12px;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 5px;
+      left: 22%;
+      background: var(--success);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .nav-badge.show {
+      display: inline-block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .history-entry {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .formula-preview {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-primary);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Print Styles for PDF Export */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printArea, #printArea * {
+        visibility: visible !important;
+      }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        padding: 20px;
+        z-index: 99999;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <div>
+          <div class="brand-title">مُنظِّم التعبئة والإنتاج</div>
+          <div class="brand-sub">إدارة مستقلة لكل منتج وألوانه وأشكاله</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnBackup" title="نسخ احتياطي واستعادة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="تبديل المظهر">
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="iconSun" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- VIEW 1: COUNTERS -->
+    <section id="view-counters" class="view-section active">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">وحدات الإنتاج والتعبئة</h1>
+          <p class="section-desc">اختر المنتج واللون أو الشكل وعدّ كل واحد باستقلالية تامة</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openItemModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          منتج جديد
+        </button>
+      </div>
+
+      <!-- Quick Product Switcher Pills -->
+      <div id="productFilterBar" class="product-filter-bar"></div>
+
+      <!-- Independent Product Cards -->
+      <div id="countersContainer"></div>
+    </section>
+
+    <!-- VIEW 2: DELIVERY MANIFEST -->
+    <section id="view-delivery" class="view-section">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">كشف التسليم للزبون</h1>
+          <p class="section-desc">تفصيل مستقل لكل منتج وألوانه وأشكاله الفرعية</p>
+        </div>
+      </div>
+
+      <div id="deliveryContent"></div>
+    </section>
+
+    <!-- VIEW 3: HISTORY & ACCOUNT -->
+    <section id="view-history" class="view-section">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">السجل والحساب</h1>
+          <p class="section-desc">أرشيف التسليمات السابقة ودفتر المبالغ المستلمة</p>
+        </div>
+      </div>
+
+      <div class="segmented-control">
+        <button class="seg-btn active" id="segHistory" onclick="switchSubTab('history')">سجل التسليمات</button>
+        <button class="seg-btn" id="segAccount" onclick="switchSubTab('account')">الحساب (المقبوضات)</button>
+      </div>
+
+      <!-- Sub-view: Deliveries Archive -->
+      <div id="sub-history">
+        <div id="historyList"></div>
+      </div>
+
+      <!-- Sub-view: Personal Account Ledger -->
+      <div id="sub-account" style="display:none;">
+        <div class="finance-hero">
+          <div>
+            <div class="finance-hero-label">إجمالي المبالغ المستلمة</div>
+            <div class="finance-hero-amount tabular" id="totalReceivedDisplay">0</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openPaymentModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            تسجيل دفعة
+          </button>
+        </div>
+
+        <div id="paymentsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ITEMS MANAGEMENT -->
+    <section id="view-items" class="view-section">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">إدارة المنتجات والألوان</h1>
+          <p class="section-desc">تخصيص اسم المنتج وقواعد تعبئته وأنواعه الفرعية</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openItemModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          إضافة منتج
+        </button>
+      </div>
+
+      <div id="itemsManageList"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-view="counters" onclick="switchView('counters')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line><line x1="12" y1="18" x2="12" y2="18.01"></line><line x1="8" y1="18" x2="8" y2="18.01"></line></svg>
+        <span class="nav-label">العدّ والتعبئة</span>
+      </button>
+      <button class="nav-item" data-view="delivery" onclick="switchView('delivery')">
+        <span class="nav-badge" id="deliveryBadge">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M9 14l2 2 4-4"></path></svg>
+        <span class="nav-label">التسليم</span>
+      </button>
+      <button class="nav-item" data-view="history" onclick="switchView('history')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span class="nav-label">السجل والحساب</span>
+      </button>
+      <button class="nav-item" data-view="items" onclick="switchView('items')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        <span class="nav-label">الأصناف</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: Product Statement Export (Image PNG / PDF) -->
+  <div class="modal-backdrop" id="statementModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">كشف تسليم المنتج</h2>
+        <button class="icon-btn" onclick="closeModal('statementModal')">✕</button>
+      </div>
+
+      <!-- Printable / Capturable Voucher -->
+      <div id="printArea">
+        <div class="voucher-sheet" id="voucherContent"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+        <button class="btn btn-primary" onclick="downloadStatementAsImage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          حفظ كصورة (PNG)
+        </button>
+        <button class="btn btn-secondary" onclick="exportStatementAsPDF()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          تصدير ملف PDF
+        </button>
+      </div>
+      <div style="margin-top:8px;">
+        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="copySingleItemStatementText()">
+          نسخ نص الكشف للحافظة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Quick Add / Manage Sub-types (Colors / Shapes) -->
+  <div class="modal-backdrop" id="variantModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="variantModalTitle">الألوان والأشكال الفرعية</h2>
+        <button class="icon-btn" onclick="closeModal('variantModal')">✕</button>
+      </div>
+      <form onsubmit="addQuickVariant(event)" style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" class="form-control" id="quickVariantNameInput" placeholder="مثال: أحمر، أخضر، ميكي ماوس..." required />
+        <button type="submit" class="btn btn-primary">إضافة</button>
+      </form>
+      <div id="quickVariantList"></div>
+      <div style="margin-top:16px;">
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closeModal('variantModal')">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Product -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="itemModalTitle">إضافة منتج جديد</h2>
+        <button class="icon-btn" onclick="closeModal('itemModal')">✕</button>
+      </div>
+      <form id="itemForm" onsubmit="saveItem(event)">
+        <input type="hidden" id="editItemId" />
+        <div class="form-group">
+          <label class="form-label">اسم المنتج الرئيسي</label>
+          <input type="text" class="form-control" id="itemNameInput" placeholder="مثال: صحون كرتون، كاسات، أعواد..." required />
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label class="form-label">قطع في الكيس</label>
+            <input type="number" class="form-control tabular" id="piecesPerBagInput" min="1" value="12" required oninput="updateFormulaPreview()" />
+            <div class="form-hint">حتى لو 1 قطعة</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">أكياس في الكبير</label>
+            <input type="number" class="form-control tabular" id="smallPerBigInput" min="0" value="0" required oninput="updateFormulaPreview()" />
+            <div class="form-hint">0 إذا لا يوجد</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="perBundleLabel">أكياس في الطرد</label>
+            <input type="number" class="form-control tabular" id="bagsPerBundleInput" min="1" value="10" required oninput="updateFormulaPreview()" />
+            <div class="form-hint">سعة الطرد الكامل</div>
+          </div>
+        </div>
+
+        <div class="formula-preview" id="formulaPreviewBox"></div>
+
+        <!-- Optional Sub-types (Colors / Shapes) -->
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label">الألوان أو الأشكال الفرعية (اختياري)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" class="form-control" id="modalVariantInput" placeholder="أضف لون أو رسمة (مثل: أحمر، ميكي ماوس)..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addDraftVariant();}" />
+            <button type="button" class="btn btn-secondary" onclick="addDraftVariant()">+ إضافة</button>
+          </div>
+          <div class="form-hint">قواعد التعبئة أعلاه ستنطبق تلقائياً على كل لون أو شكل تضيفه هنا</div>
+          <div class="variants-tag-list" id="draftVariantsList"></div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:16px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">حفظ المنتج</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('itemModal')">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Direct Number Edit -->
+  <div class="modal-backdrop" id="numberModal">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="numberModalTitle">إدخال العدد</h2>
+        <button class="icon-btn" onclick="closeModal('numberModal')">✕</button>
+      </div>
+      <form onsubmit="applyDirectNumber(event)">
+        <div class="form-group">
+          <label class="form-label" id="numberModalLabel">الكمية الحالية</label>
+          <input type="number" class="form-control tabular" id="directNumberInput" min="0" style="font-size:22px; font-weight:800; text-align:center;" required />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">تأكيد</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('numberModal')">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Payment to Account -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 class="modal-title">تسجيل مبلغ مستلم</h2>
+        <button class="icon-btn" onclick="closeModal('paymentModal')">✕</button>
+      </div>
+      <form onsubmit="savePayment(event)">
+        <div class="form-group">
+          <label class="form-label">المبلغ المستلم</label>
+          <input type="number" class="form-control tabular" id="paymentAmountInput" min="1" step="any" placeholder="أدخل المبلغ..." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">التاريخ</label>
+          <input type="date" class="form-control" id="paymentDateInput" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ملاحظة (اختياري)</label>
+          <input type="text" class="form-control" id="paymentNoteInput" placeholder="مثال: دفعة عن طرود الصحون، سلفة..." />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">حفظ في الحساب</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('paymentModal')">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup & Restore -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">النسخ الاحتياطي ونقل البيانات</h2>
+        <button class="icon-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+        بياناتك محفوظة تلقائياً على هذا الجهاز. يمكنك تصدير نسخة احتياطية لحفظها أو نقلها إلى جهاز آخر.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
+        <button class="btn btn-primary btn-sm" onclick="downloadBackupFile()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          تحميل ملف نسخة
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="copyBackupJson()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          نسخ كود البيانات
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">استعادة من ملف أو كود سابق:</label>
+        <input type="file" accept=".json" class="form-control" style="margin-bottom:8px; font-size:12.5px;" onchange="importBackupFile(event)" />
+        <textarea id="restoreJsonInput" class="form-control" rows="3" placeholder="أو الصق كود البيانات (JSON) هنا..." style="font-size:12px;"></textarea>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="importBackupText()">استيراد البيانات الملصقة</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'packaging_pro_tracker_v3';
+
+    function emptyCounts() {
+      return { bundles: 0, bigBags: 0, smallBags: 0, loosePieces: 0, damaged: 0 };
+    }
+
+    const defaultState = {
+      theme: 'light',
+      selectedFilterId: 'all',
+      items: [
+        {
+          id: 'item_demo_1',
+          name: 'صحن كرتون دائري',
+          piecesPerBag: 1,
+          smallPerBig: 12,
+          bagsPerBundle: 10,
+          activeVariantId: 'var_demo_1',
+          variants: [
+            { id: 'var_demo_1', name: 'أحمر', counts: emptyCounts(), note: '' },
+            { id: 'var_demo_2', name: 'أخضر', counts: emptyCounts(), note: '' },
+            { id: 'var_demo_3', name: 'ميكي ماوس', counts: emptyCounts(), note: '' }
+          ]
+        },
+        {
+          id: 'item_demo_2',
+          name: 'كاسات ورقية وسط',
+          piecesPerBag: 50,
+          smallPerBig: 0,
+          bagsPerBundle: 10,
+          activeVariantId: 'var_demo_def',
+          variants: [
+            { id: 'var_demo_def', name: 'أساسي', counts: emptyCounts(), note: '' }
+          ]
+        }
+      ],
+      deliveries: [],
+      payments: []
+    };
+
+    // Normalize legacy items (without variants) into new unified variant structure seamlessly
+    function normalizeItem(rawItem) {
+      const base = {
+        id: rawItem.id || ('item_' + Date.now() + Math.random().toString(36).slice(2, 6)),
+        name: rawItem.name || 'منتج',
+        piecesPerBag: Math.max(1, Number(rawItem.piecesPerBag) || 1),
+        smallPerBig: Math.max(0, Number(rawItem.smallPerBig) || 0),
+        bagsPerBundle: Math.max(1, Number(rawItem.bagsPerBundle) || 1),
+        activeVariantId: rawItem.activeVariantId || null,
+        variants: []
+      };
+
+      if (Array.isArray(rawItem.variants) && rawItem.variants.length > 0) {
+        base.variants = rawItem.variants.map(v => ({
+          id: v.id || ('var_' + Date.now() + Math.random().toString(36).slice(2, 6)),
+          name: v.name || 'أساسي',
+          counts: Object.assign(emptyCounts(), v.counts || {}),
+          note: v.note || ''
+        }));
+      } else {
+        const defId = 'var_' + base.id;
+        base.variants = [{
+          id: defId,
+          name: 'أساسي',
+          counts: Object.assign(emptyCounts(), rawItem.counts || {}),
+          note: rawItem.note || ''
+        }];
+      }
+
+      if (!base.activeVariantId || !base.variants.some(v => v.id === base.activeVariantId)) {
+        base.activeVariantId = base.variants[0].id;
+      }
+      return base;
+    }
+
+    let state = loadState();
+    let activeEditContext = null;
+    let activeStatementItemId = null;
+    let activeVariantModalItemId = null;
+    let draftVariants = []; // used inside Add/Edit Product Modal
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('packaging_pro_tracker_v2')
+          || localStorage.getItem('packaging_pro_tracker_v1');
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          theme: parsed.theme || 'light',
+          selectedFilterId: parsed.selectedFilterId || 'all',
+          items: Array.isArray(parsed.items) ? parsed.items.map(normalizeItem) : [],
+          deliveries: Array.isArray(parsed.deliveries) ? parsed.deliveries : [],
+          payments: Array.isArray(parsed.payments) ? parsed.payments : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateDeliveryBadge();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function formatNum(n) {
+      return Number(n || 0).toLocaleString('en-US');
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('iconMoon').style.display = state.theme === 'dark' ? 'none' : 'block';
+      document.getElementById('iconSun').style.display = state.theme === 'dark' ? 'block' : 'none';
+    }
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById('btnBackup').addEventListener('click', () => {
+      document.getElementById('restoreJsonInput').value = '';
+      openModal('backupModal');
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      if (viewName === 'counters') renderCounters();
+      if (viewName === 'delivery') renderDelivery();
+      if (viewName === 'history') {
+        renderHistory();
+        renderPayments();
+      }
+      if (viewName === 'items') renderItemsManage();
+    }
+
+    function switchSubTab(sub) {
+      document.getElementById('segHistory').classList.toggle('active', sub === 'history');
+      document.getElementById('segAccount').classList.toggle('active', sub === 'account');
+      document.getElementById('sub-history').style.display = sub === 'history' ? 'block' : 'none';
+      document.getElementById('sub-account').style.display = sub === 'account' ? 'block' : 'none';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Calculation Logic for a Single Variant under Parent Item Rules
+    function calcVariantStats(item, variant) {
+      const c = variant.counts || emptyCounts();
+      const hasBig = Number(item.smallPerBig) > 0;
+      const piecesPerSmall = Number(item.piecesPerBag) || 1;
+      const smallPerBig = hasBig ? Number(item.smallPerBig) : 1;
+      const unitsPerBundle = Number(item.bagsPerBundle) || 1;
+
+      const piecesPerBig = hasBig ? piecesPerSmall * smallPerBig : piecesPerSmall;
+      const piecesPerBundle = piecesPerBig * unitsPerBundle;
+
+      const totalGoodPieces =
+        (c.bundles * piecesPerBundle) +
+        (hasBig ? c.bigBags * piecesPerBig : 0) +
+        (c.smallBags * piecesPerSmall) +
+        c.loosePieces;
+
+      const hasAnyActivity =
+        c.bundles > 0 || (hasBig && c.bigBags > 0) || c.smallBags > 0 || c.loosePieces > 0 || c.damaged > 0;
+
+      return {
+        hasBig,
+        piecesPerSmall,
+        smallPerBig,
+        unitsPerBundle,
+        piecesPerBundle,
+        totalGoodPieces,
+        damaged: c.damaged || 0,
+        bundles: c.bundles || 0,
+        bigBags: hasBig ? (c.bigBags || 0) : 0,
+        smallBags: c.smallBags || 0,
+        loosePieces: c.loosePieces || 0,
+        hasAnyActivity
+      };
+    }
+
+    // Aggregate Stats across all Variants of a Parent Item
+    function calcItemGrandStats(item) {
+      let bundles = 0, bigBags = 0, smallBags = 0, loosePieces = 0, totalGoodPieces = 0, damaged = 0;
+      const hasBig = Number(item.smallPerBig) > 0;
+
+      item.variants.forEach(v => {
+        const st = calcVariantStats(item, v);
+        bundles += st.bundles;
+        bigBags += st.bigBags;
+        smallBags += st.smallBags;
+        loosePieces += st.loosePieces;
+        totalGoodPieces += st.totalGoodPieces;
+        damaged += st.damaged;
+      });
+
+      const hasAnyActivity = bundles > 0 || bigBags > 0 || smallBags > 0 || loosePieces > 0 || damaged > 0;
+      return { hasBig, bundles, bigBags, smallBags, loosePieces, totalGoodPieces, damaged, hasAnyActivity };
+    }
+
+    function hasCustomVariants(item) {
+      return item.variants.length > 1 || (item.variants.length === 1 && item.variants[0].name !== 'أساسي');
+    }
+
+    function describeRule(item) {
+      const hasBig = Number(item.smallPerBig) > 0;
+      if (hasBig) {
+        return `كيس: ${item.piecesPerBag} ق | كبير: ${item.smallPerBig} كيس | طرد: ${item.bagsPerBundle} كبير`;
+      }
+      return `كيس: ${item.piecesPerBag} قطعة | طرد: ${item.bagsPerBundle} كيس`;
+    }
+
+    function updateDeliveryBadge() {
+      const activeProductsCount = state.items.filter(it => calcItemGrandStats(it).hasAnyActivity).length;
+      const badge = document.getElementById('deliveryBadge');
+      badge.textContent = activeProductsCount;
+      badge.classList.toggle('show', activeProductsCount > 0);
+    }
+
+    function setProductFilter(id) {
+      state.selectedFilterId = id;
+      saveState();
+      renderCounters();
+    }
+
+    function selectVariant(itemId, variantId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.activeVariantId = variantId;
+      saveState();
+      renderCounters();
+    }
+
+    // Render Product Filter Bar + Independent Product Cards with Sub-types (Colors/Shapes)
+    function renderCounters() {
+      const filterBar = document.getElementById('productFilterBar');
+      const container = document.getElementById('countersContainer');
+
+      if (!state.items.length) {
+        filterBar.innerHTML = '';
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>لا توجد منتجات مضافة بعد</h3>
+            <p>أضف أول منتج وحدد له نظام التكييس والطرد وألوانه أو أشكاله</p>
+            <button class="btn btn-primary" onclick="openItemModal()">+ إضافة أول منتج</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.selectedFilterId !== 'all' && !state.items.some(i => i.id === state.selectedFilterId)) {
+        state.selectedFilterId = 'all';
+      }
+
+      filterBar.innerHTML = `
+        <button class="filter-pill ${state.selectedFilterId === 'all' ? 'active' : ''}" onclick="setProductFilter('all')">
+          الكل (${state.items.length})
+        </button>
+        ${state.items.map(it => {
+          const st = calcItemGrandStats(it);
+          return `
+            <button class="filter-pill ${state.selectedFilterId === it.id ? 'active' : ''}" onclick="setProductFilter('${it.id}')">
+              ${st.hasAnyActivity ? '<span class="filter-dot"></span>' : ''}
+              ${escapeHtml(it.name)}
+            </button>
+          `;
+        }).join('')}
+      `;
+
+      const visibleItems = state.selectedFilterId === 'all'
+        ? state.items
+        : state.items.filter(i => i.id === state.selectedFilterId);
+
+      container.innerHTML = visibleItems.map(item => {
+        const activeVar = item.variants.find(v => v.id === item.activeVariantId) || item.variants[0];
+        const vStats = calcVariantStats(item, activeVar);
+        const gStats = calcItemGrandStats(item);
+        const isMultiVariant = hasCustomVariants(item);
+        const c = activeVar.counts;
+
+        return `
+          <div class="card item-card">
+            <div class="item-card-header">
+              <div class="item-name-wrap">
+                <div class="item-title-row">
+                  <span class="item-name">${escapeHtml(item.name)}</span>
+                </div>
+                <span class="rule-badge">${describeRule(item)}</span>
+              </div>
+              <div style="display:flex; gap:4px;">
+                <button class="btn btn-ghost btn-sm" onclick="openQuickVariantModal('${item.id}')" title="إدارة الألوان والأشكال">
+                  الألوان (${item.variants.length})
+                </button>
+                <button class="btn btn-ghost btn-sm" onclick="openItemModal('${item.id}')" title="تعديل قواعد المنتج">
+                  تعديل
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-types (Colors & Shapes) Selector Bar -->
+            <div class="variants-bar-wrap">
+              <div class="variants-top-row">
+                <span class="variants-label">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+                  الأنواع الفرعية (الألوان / الأشكال):
+                </span>
+              </div>
+              <div class="variants-scroll">
+                ${item.variants.map(v => {
+                  const vst = calcVariantStats(item, v);
+                  const isActive = v.id === activeVar.id;
+                  return `
+                    <button class="variant-chip ${isActive ? 'active' : ''}" onclick="selectVariant('${item.id}', '${v.id}')">
+                      ${vst.hasAnyActivity ? '<span class="variant-chip-dot"></span>' : ''}
+                      <span>${escapeHtml(v.name)}</span>
+                      ${vst.bundles > 0 ? `<span class="tabular" style="opacity:0.85; font-size:11px;">(${vst.bundles} طرد)</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+                <button class="variant-add-btn" onclick="openQuickVariantModal('${item.id}')">+ لون / شكل</button>
+              </div>
+            </div>
+
+            <!-- Grand Total Strip across all colors/shapes of this product -->
+            ${isMultiVariant ? `
+              <div class="product-grand-strip">
+                <span>إجمالي "${escapeHtml(item.name)}" (كل الألوان):</span>
+                <div class="grand-stats-pills tabular">
+                  <span class="grand-pill">طرود: ${formatNum(gStats.bundles)}</span>
+                  <span class="grand-pill" style="color:var(--success);">سليم: ${formatNum(gStats.totalGoodPieces)}</span>
+                  <span class="grand-pill" style="color:var(--warning);">تالف: ${formatNum(gStats.damaged)}</span>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Active Variant / Product Live KPI Strip -->
+            <div class="item-live-metrics">
+              <div class="live-metric-cell">
+                <span class="live-metric-label">طرود (${escapeHtml(activeVar.name)})</span>
+                <span class="live-metric-val tabular">${formatNum(vStats.bundles)}</span>
+                <span class="live-metric-sub">${vStats.hasBig ? `${formatNum(vStats.bigBags)} كبير فرط` : `${formatNum(vStats.smallBags)} كيس فرط`}</span>
+              </div>
+              <div class="live-metric-cell">
+                <span class="live-metric-label">سليم (${escapeHtml(activeVar.name)})</span>
+                <span class="live-metric-val is-success tabular">${formatNum(vStats.totalGoodPieces)}</span>
+                <span class="live-metric-sub">قطعة جاهزة</span>
+              </div>
+              <div class="live-metric-cell">
+                <span class="live-metric-label">تالف (${escapeHtml(activeVar.name)})</span>
+                <span class="live-metric-val is-warning tabular">${formatNum(vStats.damaged)}</span>
+                <span class="live-metric-sub">قطعة تالفة</span>
+              </div>
+            </div>
+
+            <div class="counters-body">
+              ${isMultiVariant ? `
+                <div class="active-variant-banner">
+                  <span>تعديل كميات النوع الفرعي: <strong style="color:var(--accent-primary);">${escapeHtml(activeVar.name)}</strong></span>
+                  <button class="btn btn-ghost btn-xs" onclick="resetSingleVariant('${item.id}', '${activeVar.id}')">تصفير هذا اللون</button>
+                </div>
+              ` : ''}
+
+              <!-- Bundle Row -->
+              <div class="counter-row">
+                <div class="counter-info">
+                  <span class="counter-label">طرد كامل</span>
+                  <span class="counter-hint">${vStats.hasBig ? `${item.bagsPerBundle} كيس كبير` : `${item.bagsPerBundle} كيس`} (${formatNum(vStats.piecesPerBundle)} قطعة)</span>
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepCount('${item.id}', '${activeVar.id}', 'bundles', -1)">−</button>
+                  <div class="count-display tabular" onclick="openNumberModal('${item.id}', '${activeVar.id}', 'bundles', 'طرد كامل')">${c.bundles}</div>
+                  <button class="step-btn plus" onclick="stepCount('${item.id}', '${activeVar.id}', 'bundles', 1)">+1</button>
+                </div>
+              </div>
+
+              <!-- Big Bag Row (Conditional) -->
+              ${vStats.hasBig ? `
+              <div class="counter-row">
+                <div class="counter-info">
+                  <span class="counter-label">كيس كبير (فرط)</span>
+                  <span class="counter-hint">${item.smallPerBig} كيس صغير (${formatNum(item.piecesPerBag * item.smallPerBig)} قطعة)</span>
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepCount('${item.id}', '${activeVar.id}', 'bigBags', -1)">−</button>
+                  <div class="count-display tabular" onclick="openNumberModal('${item.id}', '${activeVar.id}', 'bigBags', 'كيس كبير')">${c.bigBags}</div>
+                  <button class="step-btn plus" onclick="stepCount('${item.id}', '${activeVar.id}', 'bigBags', 1)">+1</button>
+                </div>
+              </div>
+              ` : ''}
+
+              <!-- Small Bag Row -->
+              <div class="counter-row">
+                <div class="counter-info">
+                  <span class="counter-label">كيس صغير (فرط)</span>
+                  <span class="counter-hint">${item.piecesPerBag} قطعة</span>
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepCount('${item.id}', '${activeVar.id}', 'smallBags', -1)">−</button>
+                  <div class="count-display tabular" onclick="openNumberModal('${item.id}', '${activeVar.id}', 'smallBags', 'كيس صغير')">${c.smallBags}</div>
+                  <button class="step-btn plus" onclick="stepCount('${item.id}', '${activeVar.id}', 'smallBags', 1)">+1</button>
+                </div>
+              </div>
+
+              <!-- Loose Pieces Row -->
+              ${item.piecesPerBag > 1 ? `
+              <div class="counter-row">
+                <div class="counter-info">
+                  <span class="counter-label">قطع فردية (فرط)</span>
+                  <span class="counter-hint">خارج الأكياس</span>
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepCount('${item.id}', '${activeVar.id}', 'loosePieces', -1)">−</button>
+                  <div class="count-display tabular" onclick="openNumberModal('${item.id}', '${activeVar.id}', 'loosePieces', 'قطع فردية')">${c.loosePieces}</div>
+                  <button class="step-btn plus" onclick="stepCount('${item.id}', '${activeVar.id}', 'loosePieces', 1)">+1</button>
+                </div>
+              </div>
+              ` : ''}
+
+              <!-- Damaged Row -->
+              <div class="counter-row is-damaged">
+                <div class="counter-info">
+                  <span class="counter-label" style="color:var(--warning);">تالف (${escapeHtml(activeVar.name)})</span>
+                  <span class="counter-hint">يُسلّم مع الدفعة ويُوثق في الكشف</span>
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepCount('${item.id}', '${activeVar.id}', 'damaged', -1)">−</button>
+                  <div class="count-display tabular" onclick="openNumberModal('${item.id}', '${activeVar.id}', 'damaged', 'القطع التالفة')">${c.damaged}</div>
+                  <button class="step-btn plus-damaged" onclick="stepCount('${item.id}', '${activeVar.id}', 'damaged', 1)">+1</button>
+                  <button class="step-btn plus-damaged quick-add" onclick="stepCount('${item.id}', '${activeVar.id}', 'damaged', 5)">+5</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-card-footer">
+              <input type="text" class="note-input-inline" placeholder="ملاحظة خاصة بـ ${escapeHtml(item.name)} (${escapeHtml(activeVar.name)})..." value="${escapeHtml(activeVar.note || '')}" onchange="updateVariantNote('${item.id}', '${activeVar.id}', this.value)" />
+              <div class="item-actions-bar">
+                <div class="item-action-group">
+                  <button class="btn btn-primary btn-sm" onclick="openProductStatement('${item.id}')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    إصدار كشف
+                  </button>
+                  ${gStats.hasAnyActivity ? `
+                    <button class="btn btn-success btn-sm" onclick="confirmSingleItemDelivery('${item.id}')">تسليم المنتج</button>
+                  ` : ''}
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="resetWholeItem('${item.id}')">تصفير الكل</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stepCount(itemId, variantId, field, delta) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const variant = item.variants.find(v => v.id === variantId);
+      if (!variant) return;
+      const current = Number(variant.counts[field] || 0);
+      variant.counts[field] = Math.max(0, current + delta);
+      saveState();
+      renderCounters();
+    }
+
+    function updateVariantNote(itemId, variantId, text) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const variant = item.variants.find(v => v.id === variantId);
+      if (!variant) return;
+      variant.note = text.trim();
+      saveState();
+    }
+
+    function resetSingleVariant(itemId, variantId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const variant = item.variants.find(v => v.id === variantId);
+      if (!variant) return;
+      if (!calcVariantStats(item, variant).hasAnyActivity && !variant.note) return;
+      if (!confirm(`تصفير عدّادات "${variant.name}" فقط؟`)) return;
+      variant.counts = emptyCounts();
+      variant.note = '';
+      saveState();
+      renderCounters();
+      showToast(`تم تصفير ${variant.name}`);
+    }
+
+    function resetWholeItem(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      if (!calcItemGrandStats(item).hasAnyActivity) return;
+      if (!confirm(`تصفير جميع عدّادات وألوان "${item.name}"؟`)) return;
+      item.variants.forEach(v => {
+        v.counts = emptyCounts();
+        v.note = '';
+      });
+      saveState();
+      renderCounters();
+      showToast(`تم تصفير ${item.name}`);
+    }
+
+    function openNumberModal(itemId, variantId, field, label) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const variant = item.variants.find(v => v.id === variantId);
+      if (!variant) return;
+      activeEditContext = { itemId, variantId, field };
+      document.getElementById('numberModalTitle').textContent = `${item.name} (${variant.name}) — ${label}`;
+      document.getElementById('numberModalLabel').textContent = `أدخل عدد (${label}):`;
+      const input = document.getElementById('directNumberInput');
+      input.value = variant.counts[field] || 0;
+      openModal('numberModal');
+      setTimeout(() => { input.focus(); input.select(); }, 80);
+    }
+
+    function applyDirectNumber(e) {
+      e.preventDefault();
+      if (!activeEditContext) return;
+      const { itemId, variantId, field } = activeEditContext;
+      const item = state.items.find(i => i.id === itemId);
+      if (item) {
+        const variant = item.variants.find(v => v.id === variantId);
+        if (variant) {
+          const val = Math.max(0, parseInt(document.getElementById('directNumberInput').value, 10) || 0);
+          variant.counts[field] = val;
+          saveState();
+          renderCounters();
+        }
+      }
+      closeModal('numberModal');
+    }
+
+    // QUICK VARIANT MANAGER MODAL (Inside Product Card)
+    function openQuickVariantModal(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      activeVariantModalItemId = itemId;
+      document.getElementById('variantModalTitle').textContent = `ألوان وأشكال: ${item.name}`;
+      document.getElementById('quickVariantNameInput').value = '';
+      renderQuickVariantList();
+      openModal('variantModal');
+      setTimeout(() => document.getElementById('quickVariantNameInput').focus(), 80);
+    }
+
+    function renderQuickVariantList() {
+      const item = state.items.find(i => i.id === activeVariantModalItemId);
+      if (!item) return;
+      const container = document.getElementById('quickVariantList');
+      container.innerHTML = item.variants.map(v => {
+        const vst = calcVariantStats(item, v);
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid var(--border-light); border-radius:10px; margin-bottom:7px; background:var(--bg-subtle);">
+            <div>
+              <strong style="font-size:13.5px;">${escapeHtml(v.name)}</strong>
+              <div style="font-size:11.5px; color:var(--text-muted);">
+                طرود: ${vst.bundles} | سليم: ${formatNum(vst.totalGoodPieces)} | تالف: ${formatNum(vst.damaged)}
+              </div>
+            </div>
+            ${item.variants.length > 1 ? `
+              <button type="button" class="btn btn-danger-soft btn-xs" onclick="removeQuickVariant('${v.id}')">حذف</button>
+            ` : `<span style="font-size:11px; color:var(--text-muted);">أساسي</span>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addQuickVariant(e) {
+      e.preventDefault();
+      const item = state.items.find(i => i.id === activeVariantModalItemId);
+      if (!item) return;
+      const input = document.getElementById('quickVariantNameInput');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const newVarId = 'var_' + Date.now() + Math.random().toString(36).slice(2, 5);
+      // If the only existing variant is the untouched placeholder 'أساسي', replace it cleanly
+      if (item.variants.length === 1 && item.variants[0].name === 'أساسي' && !calcVariantStats(item, item.variants[0]).hasAnyActivity) {
+        item.variants = [{ id: newVarId, name, counts: emptyCounts(), note: '' }];
+      } else {
+        item.variants.push({ id: newVarId, name, counts: emptyCounts(), note: '' });
+      }
+      item.activeVariantId = newVarId;
+      input.value = '';
+      saveState();
+      renderQuickVariantList();
+      renderCounters();
+      showToast(`تمت إضافة "${name}"`);
+    }
+
+    function removeQuickVariant(variantId) {
+      const item = state.items.find(i => i.id === activeVariantModalItemId);
+      if (!item || item.variants.length <= 1) return;
+      const v = item.variants.find(x => x.id === variantId);
+      if (!v) return;
+      if (!confirm(`حذف "${v.name}" وعداداته؟`)) return;
+      item.variants = item.variants.filter(x => x.id !== variantId);
+      if (item.activeVariantId === variantId) {
+        item.activeVariantId = item.variants[0].id;
+      }
+      saveState();
+      renderQuickVariantList();
+      renderCounters();
+      showToast('تم الحذف');
+    }
+
+    // PRODUCT STATEMENT MODAL (PNG IMAGE & PDF EXPORT WITH ALL ACTIVE VARIANTS)
+    function getStatementVariants(item) {
+      const activeOnes = item.variants.filter(v => calcVariantStats(item, v).hasAnyActivity);
+      return activeOnes.length > 0 ? activeOnes : [item.variants[0]];
+    }
+
+    function openProductStatement(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      activeStatementItemId = itemId;
+
+      const gStats = calcItemGrandStats(item);
+      const variantsToShow = getStatementVariants(item);
+      const showSubHeaders = hasCustomVariants(item) || variantsToShow.length > 1;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-SY', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const timeStr = now.toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+
+      const variantBlocksHtml = variantsToShow.map(v => {
+        const st = calcVariantStats(item, v);
+        let rowsHtml = `
+          <tr>
+            <td>الطرود الكاملة</td>
+            <td>${st.hasBig ? `${item.bagsPerBundle} كيس كبير` : `${item.bagsPerBundle} كيس`}</td>
+            <td class="tabular">${formatNum(st.bundles)} طرد</td>
+          </tr>
+        `;
+        if (st.hasBig) {
+          rowsHtml += `
+            <tr>
+              <td>الأكياس الكبيرة (فرط)</td>
+              <td>${item.smallPerBig} كيس صغير</td>
+              <td class="tabular">${formatNum(st.bigBags)} كيس كبير</td>
+            </tr>
+          `;
+        }
+        rowsHtml += `
+          <tr>
+            <td>الأكياس الصغيرة (فرط)</td>
+            <td>${item.piecesPerBag} قطعة</td>
+            <td class="tabular">${formatNum(st.smallBags)} كيس صغير</td>
+          </tr>
+        `;
+        if (item.piecesPerBag > 1) {
+          rowsHtml += `
+            <tr>
+              <td>القطع الفردية (فرط)</td>
+              <td>خارج الأكياس</td>
+              <td class="tabular">${formatNum(st.loosePieces)} قطعة</td>
+            </tr>
+          `;
+        }
+        rowsHtml += `
+          <tr style="background:#f8fafc;">
+            <td colspan="2" style="color:#065f46;">سليم: ${formatNum(st.totalGoodPieces)} قطعة</td>
+            <td style="color:#92400e;">تالف: ${formatNum(st.damaged)} قطعة</td>
+          </tr>
+        `;
+
+        return `
+          <div class="voucher-variant-block">
+            ${showSubHeaders ? `
+              <div class="voucher-variant-head">
+                <span>النوع / اللون: ${escapeHtml(v.name)}</span>
+                <span class="tabular" style="font-size:12px; color:#4f46e5;">${st.bundles} طرد</span>
+              </div>
+            ` : ''}
+            <table class="voucher-table">
+              <thead>
+                <tr>
+                  <th>وحدة التعبئة</th>
+                  <th>السعة</th>
+                  <th>الكمية</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+            ${v.note ? `<div style="padding:6px 10px; font-size:11.5px; color:#475569; background:#fff; border-top:1px solid #e2e8f0;">ملاحظة (${escapeHtml(v.name)}): ${escapeHtml(v.note)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('voucherContent').innerHTML = `
+        <div class="voucher-header">
+          <div>
+            <div class="voucher-brand">كشف تسليم وإنتاج</div>
+            <div class="voucher-title">${escapeHtml(item.name)}</div>
+          </div>
+          <div class="voucher-meta">
+            <div>التاريخ: ${dateStr}</div>
+            <div>الوقت: ${timeStr}</div>
+          </div>
+        </div>
+
+        <div class="voucher-rule-box">
+          نظام التعبئة: ${describeRule(item)} • إجمالي الطرود: ${formatNum(gStats.bundles)} طرد
+        </div>
+
+        ${variantBlocksHtml}
+
+        <div class="voucher-totals">
+          <div class="voucher-total-box good">
+            <div class="voucher-total-label">المجموع الكلي للسليم</div>
+            <div class="voucher-total-num tabular">${formatNum(gStats.totalGoodPieces)} قطعة</div>
+          </div>
+          <div class="voucher-total-box bad">
+            <div class="voucher-total-label">المجموع الكلي للتالف</div>
+            <div class="voucher-total-num tabular">${formatNum(gStats.damaged)} قطعة</div>
+          </div>
+        </div>
+      `;
+
+      openModal('statementModal');
+    }
+
+    function buildSingleItemText(item) {
+      const gStats = calcItemGrandStats(item);
+      const variantsToShow = getStatementVariants(item);
+      const showSubHeaders = hasCustomVariants(item) || variantsToShow.length > 1;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-SY', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+      const lines = [
+        `كشف تسليم: ${item.name}`,
+        `التاريخ: ${dateStr}`,
+        `نظام التعبئة: ${describeRule(item)}`,
+        `========================`
+      ];
+
+      variantsToShow.forEach(v => {
+        const st = calcVariantStats(item, v);
+        if (showSubHeaders) lines.push(`▪ النوع / اللون: ${v.name}`);
+        lines.push(`  • الطرود الكاملة: ${st.bundles}`);
+        if (st.hasBig) lines.push(`  • الأكياس الكبيرة (فرط): ${st.bigBags}`);
+        lines.push(`  • الأكياس الصغيرة (فرط): ${st.smallBags}`);
+        if (item.piecesPerBag > 1) lines.push(`  • القطع الفردية (فرط): ${st.loosePieces}`);
+        lines.push(`  • السليم: ${formatNum(st.totalGoodPieces)} قطعة | التالف: ${formatNum(st.damaged)} قطعة`);
+        if (v.note) lines.push(`  • ملاحظة: ${v.note}`);
+        lines.push(`------------------------`);
+      });
+
+      lines.push(`إجمالي الطرود: ${formatNum(gStats.bundles)} طرد`);
+      lines.push(`المجموع الكلي للسليم: ${formatNum(gStats.totalGoodPieces)} قطعة`);
+      lines.push(`المجموع الكلي للتالف: ${formatNum(gStats.damaged)} قطعة`);
+
+      return lines.join('\n');
+    }
+
+    function copySingleItemStatementText() {
+      const item = state.items.find(i => i.id === activeStatementItemId);
+      if (!item) return;
+      const text = buildSingleItemText(item);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ نص الكشف'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم نسخ نص الكشف');
+      }
+    }
+
+    function exportStatementAsPDF() {
+      window.print();
+    }
+
+    function downloadStatementAsImage() {
+      const item = state.items.find(i => i.id === activeStatementItemId);
+      if (!item) return;
+      const gStats = calcItemGrandStats(item);
+      const variantsToShow = getStatementVariants(item);
+      const showSubHeaders = hasCustomVariants(item) || variantsToShow.length > 1;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-SY', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const timeStr = now.toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+
+      // Calculate dynamic canvas height based on number of variants and rows
+      let contentHeight = 220; // header + rule box + grand totals
+      variantsToShow.forEach(v => {
+        let rowCount = 3; // bundles, smallBags, variant subtotal
+        if (Number(item.smallPerBig) > 0) rowCount++;
+        if (Number(item.piecesPerBag) > 1) rowCount++;
+        contentHeight += (showSubHeaders ? 42 : 0) + 38 + (rowCount * 42) + (v.note ? 34 : 0) + 18;
+      });
+
+      const scale = 2;
+      const width = 760;
+      const totalHeight = contentHeight + 60;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = totalHeight * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Background
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, width, totalHeight);
+
+      const pad = 26;
+      drawRoundRect(ctx, pad, pad, width - pad * 2, totalHeight - pad * 2, 18, '#ffffff', '#cbd5e1', 1.5);
+
+      let y = pad + 40;
+      const rightX = width - pad - 26;
+      const leftX = pad + 26;
+
+      // Header
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#4f46e5';
+      ctx.font = 'bold 14px Cairo, sans-serif';
+      ctx.fillText('كشف تسليم وإنتاج', rightX, y);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 25px Cairo, sans-serif';
+      ctx.fillText(item.name, rightX, y + 32);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 13.5px Cairo, sans-serif';
+      ctx.fillText(`التاريخ: ${dateStr}`, leftX, y + 6);
+      ctx.fillText(`الوقت: ${timeStr}`, leftX, y + 28);
+
+      y += 52;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(leftX, y);
+      ctx.lineTo(rightX, y);
+      ctx.stroke();
+
+      // Rule Box
+      y += 16;
+      drawRoundRect(ctx, leftX, y, rightX - leftX, 40, 10, '#f1f5f9', '#e2e8f0', 1);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 13.5px Cairo, sans-serif';
+      ctx.fillText(`نظام التعبئة: ${describeRule(item)}  •  إجمالي الطرود: ${formatNum(gStats.bundles)} طرد`, rightX - 14, y + 25);
+
+      y += 56;
+
+      // Variant Blocks
+      variantsToShow.forEach(v => {
+        const st = calcVariantStats(item, v);
+        const rows = [
+          { label: 'الطرود الكاملة', cap: st.hasBig ? `${item.bagsPerBundle} كيس كبير` : `${item.bagsPerBundle} كيس`, val: `${formatNum(st.bundles)} طرد` }
+        ];
+        if (st.hasBig) {
+          rows.push({ label: 'الأكياس الكبيرة (فرط)', cap: `${item.smallPerBig} كيس صغير`, val: `${formatNum(st.bigBags)} كيس كبير` });
+        }
+        rows.push({ label: 'الأكياس الصغيرة (فرط)', cap: `${item.piecesPerBag} قطعة`, val: `${formatNum(st.smallBags)} كيس صغير` });
+        if (item.piecesPerBag > 1) {
+          rows.push({ label: 'القطع الفردية (فرط)', cap: 'خارج الأكياس', val: `${formatNum(st.loosePieces)} قطعة` });
+        }
+
+        if (showSubHeaders) {
+          drawRoundRect(ctx, leftX, y, rightX - leftX, 38, 8, '#eef2ff', '#c7d2fe', 1);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#312e81';
+          ctx.font = '800 15px Cairo, sans-serif';
+          ctx.fillText(`النوع / اللون: ${v.name}`, rightX - 14, y + 24);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#4f46e5';
+          ctx.fillText(`${formatNum(st.bundles)} طرد`, leftX + 14, y + 24);
+          y += 42;
+        }
+
+        // Table Header
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(leftX, y, rightX - leftX, 34);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(leftX, y, rightX - leftX, 34);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 13.5px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('وحدة التعبئة', rightX - 14, y + 22);
+        ctx.textAlign = 'center';
+        ctx.fillText('السعة', width / 2, y + 22);
+        ctx.textAlign = 'left';
+        ctx.fillText('الكمية', leftX + 14, y + 22);
+        y += 34;
+
+        rows.forEach(r => {
+          const rH = 40;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(leftX, y, rightX - leftX, rH);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeRect(leftX, y, rightX - leftX, rH);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 14.5px Cairo, sans-serif';
+          ctx.fillText(r.label, rightX - 14, y + 26);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 13px Cairo, sans-serif';
+          ctx.fillText(r.cap, width / 2, y + 26);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 15px Cairo, sans-serif';
+          ctx.fillText(r.val, leftX + 14, y + 26);
+          y += rH;
+        });
+
+        // Variant Subtotal Row
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(leftX, y, rightX - leftX, 38);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(leftX, y, rightX - leftX, 38);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#065f46';
+        ctx.font = '800 14px Cairo, sans-serif';
+        ctx.fillText(`سليم (${v.name}): ${formatNum(st.totalGoodPieces)} قطعة`, rightX - 14, y + 24);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#92400e';
+        ctx.fillText(`تالف: ${formatNum(st.damaged)} قطعة`, leftX + 14, y + 24);
+        y += 38;
+
+        if (v.note) {
+          ctx.fillStyle = '#fffbeb';
+          ctx.fillRect(leftX, y, rightX - leftX, 32);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeRect(leftX, y, rightX - leftX, 32);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 12.5px Cairo, sans-serif';
+          ctx.fillText(`ملاحظة: ${v.note}`, rightX - 14, y + 21);
+          y += 32;
+        }
+
+        y += 16;
+      });
+
+      // Grand Summary Boxes
+      const gap = 16;
+      const boxW = (rightX - leftX - gap) / 2;
+      const boxH = 78;
+
+      const goodBoxX = leftX + boxW + gap;
+      drawRoundRect(ctx, goodBoxX, y, boxW, boxH, 12, '#ecfdf5', '#a7f3d0', 1.5);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#065f46';
+      ctx.font = 'bold 13.5px Cairo, sans-serif';
+      ctx.fillText('المجموع الكلي للسليم', goodBoxX + boxW - 16, y + 26);
+      ctx.font = '800 22px Cairo, sans-serif';
+      ctx.fillText(`${formatNum(gStats.totalGoodPieces)} قطعة`, goodBoxX + boxW - 16, y + 58);
+
+      drawRoundRect(ctx, leftX, y, boxW, boxH, 12, '#fffbeb', '#fde68a', 1.5);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 13.5px Cairo, sans-serif';
+      ctx.fillText('المجموع الكلي للتالف', leftX + boxW - 16, y + 26);
+      ctx.font = '800 22px Cairo, sans-serif';
+      ctx.fillText(`${formatNum(gStats.damaged)} قطعة`, leftX + boxW - 16, y + 58);
+
+      const safeName = item.name.replace(/[^\u0600-\u06FFa-zA-Z0-9_-]/g, '_');
+      const link = document.createElement('a');
+      link.download = `كشف_${safeName}_${new Date().toISOString().slice(0, 10)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('تم حفظ صورة الكشف في التنزيلات / المعرض');
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r, fill, stroke, lineWidth) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineWidth || 1;
+        ctx.stroke();
+      }
+    }
+
+    // Delivery Manifest (Per Product & Per Variant Independent View)
+    function renderDelivery() {
+      const container = document.getElementById('deliveryContent');
+      const activeItems = state.items.filter(it => calcItemGrandStats(it).hasAnyActivity);
+
+      if (!activeItems.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>لا توجد منتجات جاهزة للتسليم حالياً</h3>
+            <p>عندما تضيف كميات لأي منتج أو لون ستظهر هنا ببياناتها المستقلة</p>
+            <button class="btn btn-primary" onclick="switchView('counters')">الذهاب إلى العدّ والتعبئة</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="manifest-card">
+          <div class="manifest-header">
+            <div>
+              <strong style="font-size:15px;">المنتجات الجاهزة (${activeItems.length})</strong>
+              <div style="font-size:12px; color:var(--text-muted);">تفصيل مستقل لكل منتج وألوانه الفرعية</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="copyFullManifest()">
+              نسخ الكل
+            </button>
+          </div>
+
+          ${activeItems.map(item => {
+            const gStats = calcItemGrandStats(item);
+            const activeVariants = item.variants.filter(v => calcVariantStats(item, v).hasAnyActivity);
+            const showSub = hasCustomVariants(item) || activeVariants.length > 1;
+
+            return `
+              <div class="manifest-item">
+                <div class="manifest-item-top">
+                  <div>
+                    <span class="manifest-item-title">${escapeHtml(item.name)}</span>
+                    <div style="font-size:12px; color:var(--text-muted);">
+                      الإجمالي: <strong>${gStats.bundles} طرد</strong> • <span style="color:var(--success); font-weight:700;">سليم: ${formatNum(gStats.totalGoodPieces)}</span> • <span style="color:var(--warning); font-weight:700;">تالف: ${formatNum(gStats.damaged)}</span>
+                    </div>
+                  </div>
+                  <span class="rule-badge">${describeRule(item)}</span>
+                </div>
+
+                ${activeVariants.map(v => {
+                  const st = calcVariantStats(item, v);
+                  const parts = [];
+                  if (st.bundles > 0) parts.push(`${st.bundles} طرد كامل`);
+                  if (st.hasBig && st.bigBags > 0) parts.push(`${st.bigBags} كيس كبير`);
+                  if (st.smallBags > 0) parts.push(`${st.smallBags} كيس صغير`);
+                  if (st.loosePieces > 0) parts.push(`${st.loosePieces} قطعة فرط`);
+
+                  return `
+                    <div class="manifest-sub-card">
+                      ${showSub ? `
+                        <div class="manifest-sub-head">
+                          <span class="manifest-sub-title">▪ ${escapeHtml(v.name)}</span>
+                          ${activeVariants.length > 1 ? `
+                            <button class="btn btn-ghost btn-xs" style="color:var(--success);" onclick="confirmSingleVariantDelivery('${item.id}', '${v.id}')">تسليم هذا اللون فقط</button>
+                          ` : ''}
+                        </div>
+                      ` : ''}
+                      <div class="manifest-breakdown">
+                        ${parts.map(p => `<span class="chip">${p}</span>`).join('')}
+                        <span class="chip good">السليم: ${formatNum(st.totalGoodPieces)} قطعة</span>
+                        <span class="chip bad">التالف: ${formatNum(st.damaged)} قطعة</span>
+                      </div>
+                      ${v.note ? `<div style="font-size:11.5px; color:var(--text-secondary); margin-top:6px;">ملاحظة: ${escapeHtml(v.note)}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+
+                <div class="manifest-item-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="openProductStatement('${item.id}')">كشف (صورة / PDF)</button>
+                  <button class="btn btn-success btn-sm" onclick="confirmSingleItemDelivery('${item.id}')">تأكيد تسليم ${escapeHtml(item.name)}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${activeItems.length > 1 ? `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button class="btn btn-secondary" onclick="copyFullManifest()">نسخ كشف جميع المنتجات</button>
+            <button class="btn btn-success" onclick="confirmAllDelivery()">تسليم الكل (${activeItems.length} منتجات)</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function buildFullManifestText() {
+      const activeItems = state.items.filter(it => calcItemGrandStats(it).hasAnyActivity);
+      if (!activeItems.length) return '';
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-SY', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const lines = [`كشف تسليم الطرود (${dateStr})`, `========================`];
+
+      activeItems.forEach((item, idx) => {
+        const gStats = calcItemGrandStats(item);
+        const activeVariants = item.variants.filter(v => calcVariantStats(item, v).hasAnyActivity);
+        const showSub = hasCustomVariants(item) || activeVariants.length > 1;
+
+        lines.push(`${idx + 1}) ${item.name} (إجمالي: ${gStats.bundles} طرد | سليم: ${formatNum(gStats.totalGoodPieces)} | تالف: ${formatNum(gStats.damaged)}):`);
+        activeVariants.forEach(v => {
+          const st = calcVariantStats(item, v);
+          if (showSub) lines.push(`   ▪ ${v.name}:`);
+          const prefix = showSub ? '      •' : '   •';
+          if (st.bundles > 0) lines.push(`${prefix} طرود كاملة: ${st.bundles}`);
+          if (st.hasBig && st.bigBags > 0) lines.push(`${prefix} أكياس كبيرة (فرط): ${st.bigBags}`);
+          if (st.smallBags > 0) lines.push(`${prefix} أكياس صغيرة (فرط): ${st.smallBags}`);
+          if (st.loosePieces > 0) lines.push(`${prefix} قطع فردية: ${st.loosePieces}`);
+          lines.push(`${prefix} السليم: ${formatNum(st.totalGoodPieces)} قطعة | التالف: ${formatNum(st.damaged)} قطعة`);
+          if (v.note) lines.push(`${prefix} ملاحظة: ${v.note}`);
+        });
+        lines.push(`------------------------`);
+      });
+
+      return lines.join('\n');
+    }
+
+    function copyFullManifest() {
+      const text = buildFullManifestText();
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الكشف بالكامل'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم نسخ الكشف بالكامل');
+      }
+    }
+
+    function confirmSingleVariantDelivery(itemId, variantId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const v = item.variants.find(x => x.id === variantId);
+      if (!v) return;
+      const st = calcVariantStats(item, v);
+      if (!st.hasAnyActivity) return;
+
+      if (!confirm(`تأكيد تسليم "${item.name} - ${v.name}" فقط وترحيله للسجل؟`)) return;
+
+      const record = {
+        id: 'del_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        items: [{
+          name: `${item.name} (${v.name})`,
+          bundles: st.bundles,
+          bigBags: st.bigBags,
+          smallBags: st.smallBags,
+          loosePieces: st.loosePieces,
+          totalGoodPieces: st.totalGoodPieces,
+          damaged: st.damaged,
+          note: v.note || ''
+        }]
+      };
+
+      state.deliveries.unshift(record);
+      v.counts = emptyCounts();
+      v.note = '';
+
+      saveState();
+      renderCounters();
+      renderDelivery();
+      showToast(`تم تسليم "${v.name}" وحفظه في السجل`);
+    }
+
+    function confirmSingleItemDelivery(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const gStats = calcItemGrandStats(item);
+      if (!gStats.hasAnyActivity) return;
+
+      if (!confirm(`تأكيد تسليم "${item.name}" بكل ألوانه وترحيله للسجل وتصفير عداداته؟`)) return;
+
+      const activeVariants = item.variants.filter(v => calcVariantStats(item, v).hasAnyActivity);
+      const showSub = hasCustomVariants(item) || activeVariants.length > 1;
+
+      const record = {
+        id: 'del_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        items: activeVariants.map(v => {
+          const st = calcVariantStats(item, v);
+          return {
+            name: showSub ? `${item.name} (${v.name})` : item.name,
+            bundles: st.bundles,
+            bigBags: st.bigBags,
+            smallBags: st.smallBags,
+            loosePieces: st.loosePieces,
+            totalGoodPieces: st.totalGoodPieces,
+            damaged: st.damaged,
+            note: v.note || ''
+          };
+        })
+      };
+
+      state.deliveries.unshift(record);
+      item.variants.forEach(v => {
+        v.counts = emptyCounts();
+        v.note = '';
+      });
+
+      saveState();
+      renderCounters();
+      renderDelivery();
+      showToast(`تم تسليم "${item.name}" وحفظه في السجل`);
+    }
+
+    function confirmAllDelivery() {
+      const activeItems = state.items.filter(it => calcItemGrandStats(it).hasAnyActivity);
+      if (!activeItems.length) return;
+      if (!confirm(`تأكيد تسليم جميع المنتجات الجاهزة (${activeItems.length}) وترحيلها للسجل؟`)) return;
+
+      const archivedItems = [];
+      activeItems.forEach(item => {
+        const activeVariants = item.variants.filter(v => calcVariantStats(item, v).hasAnyActivity);
+        const showSub = hasCustomVariants(item) || activeVariants.length > 1;
+        activeVariants.forEach(v => {
+          const st = calcVariantStats(item, v);
+          archivedItems.push({
+            name: showSub ? `${item.name} (${v.name})` : item.name,
+            bundles: st.bundles,
+            bigBags: st.bigBags,
+            smallBags: st.smallBags,
+            loosePieces: st.loosePieces,
+            totalGoodPieces: st.totalGoodPieces,
+            damaged: st.damaged,
+            note: v.note || ''
+          });
+        });
+      });
+
+      state.deliveries.unshift({
+        id: 'del_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        items: archivedItems
+      });
+
+      state.items.forEach(item => {
+        item.variants.forEach(v => {
+          v.counts = emptyCounts();
+          v.note = '';
+        });
+      });
+
+      saveState();
+      renderCounters();
+      renderDelivery();
+      showToast('تم تسليم الكل وحفظه في السجل');
+    }
+
+    // History Archive
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      if (!state.deliveries.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>سجل التسليمات فارغ</h3>
+            <p>أي تسليمة تؤكدها ستُحفظ هنا بتاريخها وتفاصيل كل منتج ولون</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.deliveries.map(del => {
+        const dt = new Date(del.timestamp);
+        const dateStr = dt.toLocaleDateString('ar-SY', { year: 'numeric', month: 'short', day: 'numeric' });
+        const timeStr = dt.toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+
+        return `
+          <div class="history-entry">
+            <div class="history-entry-head">
+              <span><strong>${dateStr}</strong> • ${timeStr}</span>
+              <button class="btn btn-ghost btn-sm" style="color:var(--danger); padding:2px 6px;" onclick="deleteDeliveryRecord('${del.id}')">حذف</button>
+            </div>
+            ${del.items.map(it => {
+              const details = [];
+              if (it.bundles > 0) details.push(`${it.bundles} طرد`);
+              if (it.bigBags > 0) details.push(`${it.bigBags} كيس كبير`);
+              if (it.smallBags > 0) details.push(`${it.smallBags} كيس`);
+              if (it.loosePieces > 0) details.push(`${it.loosePieces} قطعة`);
+              return `
+                <div style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed var(--border-light);">
+                  <div style="font-weight:800; font-size:14px;">${escapeHtml(it.name)}</div>
+                  <div style="font-size:12px; color:var(--text-secondary);">
+                    ${details.length ? details.join(' + ') + ' ← ' : ''}
+                    <span style="color:var(--success); font-weight:700;">سليم: ${formatNum(it.totalGoodPieces)}</span> |
+                    <span style="color:var(--warning); font-weight:700;">تالف: ${formatNum(it.damaged)}</span>
+                  </div>
+                  ${it.note ? `<div style="font-size:11.5px; color:var(--text-muted);">ملاحظة: ${escapeHtml(it.note)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteDeliveryRecord(id) {
+      if (!confirm('حذف هذا السجل من الأرشيف؟')) return;
+      state.deliveries = state.deliveries.filter(d => d.id !== id);
+      saveState();
+      renderHistory();
+      showToast('تم حذف السجل');
+    }
+
+    // Personal Account Ledger
+    function openPaymentModal() {
+      document.getElementById('paymentAmountInput').value = '';
+      document.getElementById('paymentNoteInput').value = '';
+      document.getElementById('paymentDateInput').value = new Date().toISOString().split('T')[0];
+      openModal('paymentModal');
+      setTimeout(() => document.getElementById('paymentAmountInput').focus(), 80);
+    }
+
+    function savePayment(e) {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('paymentAmountInput').value);
+      const date = document.getElementById('paymentDateInput').value;
+      const note = document.getElementById('paymentNoteInput').value.trim();
+
+      if (!amount || amount <= 0) return;
+
+      state.payments.unshift({
+        id: 'pay_' + Date.now(),
+        amount,
+        date,
+        note
+      });
+
+      saveState();
+      renderPayments();
+      closeModal('paymentModal');
+      showToast('تم تسجيل المبلغ في الحساب');
+    }
+
+    function renderPayments() {
+      const total = state.payments.reduce((acc, p) => acc + Number(p.amount || 0), 0);
+      document.getElementById('totalReceivedDisplay').textContent = formatNum(total);
+
+      const container = document.getElementById('paymentsList');
+      if (!state.payments.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>لا توجد دفعات مسجلة بعد</h3>
+            <p>سجل هنا المبالغ التي تستلمها من الزبون للرجوع إليها لاحقاً</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.payments.map(p => `
+        <div class="history-entry" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="tabular" style="font-size:17px; font-weight:800; color:var(--finance);">+ ${formatNum(p.amount)}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${p.date}${p.note ? ' • ' + escapeHtml(p.note) : ''}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="deletePayment('${p.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function deletePayment(id) {
+      if (!confirm('حذف هذه الدفعة من الحساب؟')) return;
+      state.payments = state.payments.filter(p => p.id !== id);
+      saveState();
+      renderPayments();
+      showToast('تم حذف الدفعة');
+    }
+
+    // Items Management (Add / Edit / Delete)
+    function renderItemsManage() {
+      const container = document.getElementById('itemsManageList');
+      if (!state.items.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>لا توجد منتجات</h3>
+            <p>أضف منتجاتك مثل الصحون أو الكاسات أو الأعواد بقواعد تعبئتها وألوانها</p>
+            <button class="btn btn-primary" onclick="openItemModal()">+ إضافة منتج</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.items.map(item => `
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:4px;">${escapeHtml(item.name)}</div>
+            <div class="rule-badge" style="margin-bottom:6px;">${describeRule(item)}</div>
+            ${hasCustomVariants(item) ? `
+              <div style="font-size:12px; color:var(--accent-primary); font-weight:700;">
+                الألوان / الأشكال: ${item.variants.map(v => escapeHtml(v.name)).join(' • ')}
+              </div>
+            ` : ''}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="openItemModal('${item.id}')">تعديل</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="deleteItem('${item.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openItemModal(editId = null) {
+      document.getElementById('editItemId').value = editId || '';
+      document.getElementById('modalVariantInput').value = '';
+      if (editId) {
+        const item = state.items.find(i => i.id === editId);
+        if (!item) return;
+        document.getElementById('itemModalTitle').textContent = 'تعديل المنتج والألوان';
+        document.getElementById('itemNameInput').value = item.name;
+        document.getElementById('piecesPerBagInput').value = item.piecesPerBag;
+        document.getElementById('smallPerBigInput').value = item.smallPerBig;
+        document.getElementById('bagsPerBundleInput').value = item.bagsPerBundle;
+        draftVariants = item.variants.map(v => ({ ...v }));
+      } else {
+        document.getElementById('itemModalTitle').textContent = 'إضافة منتج جديد';
+        document.getElementById('itemNameInput').value = '';
+        document.getElementById('piecesPerBagInput').value = 12;
+        document.getElementById('smallPerBigInput').value = 0;
+        document.getElementById('bagsPerBundleInput').value = 10;
+        draftVariants = [];
+      }
+      renderDraftVariants();
+      updateFormulaPreview();
+      openModal('itemModal');
+      setTimeout(() => document.getElementById('itemNameInput').focus(), 80);
+    }
+
+    function addDraftVariant() {
+      const input = document.getElementById('modalVariantInput');
+      const name = input.value.trim();
+      if (!name) return;
+      if (draftVariants.length === 1 && draftVariants[0].name === 'أساسي' && !draftVariants[0].counts) {
+        draftVariants = [];
+      }
+      draftVariants.push({
+        id: 'var_' + Date.now() + Math.random().toString(36).slice(2, 5),
+        name,
+        counts: emptyCounts(),
+        note: ''
+      });
+      input.value = '';
+      renderDraftVariants();
+    }
+
+    function removeDraftVariant(idx) {
+      draftVariants.splice(idx, 1);
+      renderDraftVariants();
+    }
+
+    function renderDraftVariants() {
+      const container = document.getElementById('draftVariantsList');
+      const visible = draftVariants.filter(v => !(draftVariants.length === 1 && v.name === 'أساسي'));
+      if (!visible.length) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = draftVariants.map((v, idx) => `
+        <span class="variant-tag-item">
+          <span>${escapeHtml(v.name)}</span>
+          <button type="button" class="variant-tag-remove" onclick="removeDraftVariant(${idx})">×</button>
+        </span>
+      `).join('');
+    }
+
+    function updateFormulaPreview() {
+      const p = Math.max(1, parseInt(document.getElementById('piecesPerBagInput').value, 10) || 1);
+      const sb = Math.max(0, parseInt(document.getElementById('smallPerBigInput').value, 10) || 0);
+      const b = Math.max(1, parseInt(document.getElementById('bagsPerBundleInput').value, 10) || 1);
+
+      const labelEl = document.getElementById('perBundleLabel');
+      const previewEl = document.getElementById('formulaPreviewBox');
+
+      if (sb > 0) {
+        labelEl.textContent = 'أكياس كبيرة في الطرد';
+        const total = p * sb * b;
+        previewEl.textContent = `المعادلة: الكيس = ${p} قطعة | الكيس الكبير = ${sb} كيس | الطرد = ${b} كيس كبير (${formatNum(total)} قطعة)`;
+      } else {
+        labelEl.textContent = 'أكياس في الطرد';
+        const total = p * b;
+        previewEl.textContent = `المعادلة: الكيس = ${p} قطعة | الطرد = ${b} كيس (${formatNum(total)} قطعة)`;
+      }
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const name = document.getElementById('itemNameInput').value.trim();
+      const piecesPerBag = Math.max(1, parseInt(document.getElementById('piecesPerBagInput').value, 10) || 1);
+      const smallPerBig = Math.max(0, parseInt(document.getElementById('smallPerBigInput').value, 10) || 0);
+      const bagsPerBundle = Math.max(1, parseInt(document.getElementById('bagsPerBundleInput').value, 10) || 1);
+
+      // Capture any typed variant name that wasn't clicked with "+ إضافة" yet
+      const pendingVarName = document.getElementById('modalVariantInput').value.trim();
+      if (pendingVarName) {
+        draftVariants.push({
+          id: 'var_' + Date.now() + Math.random().toString(36).slice(2, 5),
+          name: pendingVarName,
+          counts: emptyCounts(),
+          note: ''
+        });
+      }
+
+      if (!name) return;
+
+      const finalVariants = draftVariants.length > 0
+        ? draftVariants.map(v => ({
+            id: v.id || ('var_' + Date.now() + Math.random().toString(36).slice(2, 5)),
+            name: v.name,
+            counts: Object.assign(emptyCounts(), v.counts || {}),
+            note: v.note || ''
+          }))
+        : [{ id: 'var_' + Date.now(), name: 'أساسي', counts: emptyCounts(), note: '' }];
+
+      if (smallPerBig === 0) {
+        finalVariants.forEach(v => { v.counts.bigBags = 0; });
+      }
+
+      if (editId) {
+        const item = state.items.find(i => i.id === editId);
+        if (item) {
+          item.name = name;
+          item.piecesPerBag = piecesPerBag;
+          item.smallPerBig = smallPerBig;
+          item.bagsPerBundle = bagsPerBundle;
+          item.variants = finalVariants;
+          if (!item.variants.some(v => v.id === item.activeVariantId)) {
+            item.activeVariantId = item.variants[0].id;
+          }
+        }
+        showToast('تم تحديث المنتج');
+      } else {
+        const newId = 'item_' + Date.now();
+        state.items.push({
+          id: newId,
+          name,
+          piecesPerBag,
+          smallPerBig,
+          bagsPerBundle,
+          activeVariantId: finalVariants[0].id,
+          variants: finalVariants
+        });
+        showToast('تمت إضافة المنتج');
+      }
+
+      saveState();
+      closeModal('itemModal');
+      renderCounters();
+      renderItemsManage();
+    }
+
+    function deleteItem(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      if (!confirm(`هل أنت متأكد من حذف "${item.name}" وجميع ألوانه؟`)) return;
+      state.items = state.items.filter(i => i.id !== id);
+      saveState();
+      renderCounters();
+      renderItemsManage();
+      showToast('تم حذف المنتج');
+    }
+
+    // Backup & Restore
+    function downloadBackupFile() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `packaging-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف النسخة الاحتياطية');
+    }
+
+    function copyBackupJson() {
+      const dataStr = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dataStr).then(() => showToast('تم نسخ كود البيانات'));
+      } else {
+        const ta = document.getElementById('restoreJsonInput');
+        ta.value = dataStr;
+        ta.select();
+        document.execCommand('copy');
+        showToast('تم نسخ كود البيانات');
+      }
+    }
+
+    function importBackupFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        applyImportedJson(e.target.result);
+      };
+      reader.readAsText(file);
+    }
+
+    function importBackupText() {
+      const raw = document.getElementById('restoreJsonInput').value.trim();
+      if (!raw) return;
+      applyImportedJson(raw);
+    }
+
+    function applyImportedJson(raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.items)) throw new Error('Invalid format');
+        state = {
+          theme: parsed.theme || state.theme,
+          selectedFilterId: parsed.selectedFilterId || 'all',
+          items: parsed.items.map(normalizeItem),
+          deliveries: Array.isArray(parsed.deliveries) ? parsed.deliveries : [],
+          payments: Array.isArray(parsed.payments) ? parsed.payments : []
+        };
+        saveState();
+        applyTheme();
+        renderCounters();
+        closeModal('backupModal');
+        showToast('تمت استعادة البيانات بنجاح');
+      } catch (err) {
+        alert('تعذر قراءة البيانات. تأكد من صحة الملف أو الكود.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    applyTheme();
+    updateDeliveryBadge();
+    renderCounters();
+  </script>
+</body>
+</html>
